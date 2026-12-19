@@ -35,8 +35,10 @@ class FakeLLM:
             raise self.generate_error
         return self.response
 
-    def generate_with_tools(self, messages, tools):
-        self.generate_with_tools_calls.append((messages, tools))
+    def generate_with_tools(self, messages, tools, tool_choice="auto"):
+        self.generate_with_tools_calls.append(
+            (messages, tools, tool_choice),
+        )
         return self.tool_responses.pop(0)
 
 
@@ -257,7 +259,23 @@ class ConversationMessageRouterTests(unittest.IsolatedAsyncioTestCase):
                 classification,
                 [],
             ),
-            {"list_wishlists", "get_wishlist", "remove_wishlist_item"},
+            {"remove_wishlist_item"},
+        )
+        self.assertEqual(
+            ConversationManager._select_mcp_tool_names(
+                "Remove the kettle from my wishlist",
+                {"category": "uncertain"},
+                [],
+            ),
+            {"remove_wishlist_item"},
+        )
+        self.assertEqual(
+            ConversationManager._select_mcp_tool_names(
+                "Don't remove the kettle from my wishlist",
+                {"category": "action_request"},
+                [],
+            ),
+            set(),
         )
         self.assertEqual(
             ConversationManager._select_mcp_tool_names(
@@ -312,6 +330,14 @@ class ConversationMessageRouterTests(unittest.IsolatedAsyncioTestCase):
         )
 
         self.assertEqual(response, "Please confirm removing it.")
+        self.assertEqual(
+            llm.generate_with_tools_calls[0][2],
+            "required",
+        )
+        self.assertEqual(
+            llm.generate_with_tools_calls[1][2],
+            "none",
+        )
         self.assertEqual(len(manager.pending_actions), 1)
         pending = manager.pending_actions[0]
         self.assertEqual(

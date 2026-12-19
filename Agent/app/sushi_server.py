@@ -19,6 +19,7 @@ logger = logging.getLogger(__name__)
 
 
 class ChatRequest(BaseModel):
+    conversation_id: UUID
     customer_id: str | None = None
     customer_token: str | None = None
     customer_name: str | None = None
@@ -27,6 +28,7 @@ class ChatRequest(BaseModel):
 
 
 class ActionRequest(BaseModel):
+    conversation_id: UUID
     customer_id: str
     customer_token: str
     action_id: str
@@ -63,10 +65,11 @@ class SushiSessionStore:
         customer_id: str | None,
         customer_token: str | None,
         customer_name: str | None,
+        conversation_id: UUID,
         guest_session_id: UUID | None = None,
     ) -> SushiSession:
         if customer_id is not None and customer_token is not None:
-            session_key = f"customer:{customer_id}"
+            session_key = f"customer:{customer_id}:{conversation_id}"
             customer_context = CustomerContext(
                 customer_id=customer_id,
                 customer_name=customer_name,
@@ -77,7 +80,7 @@ class SushiSessionStore:
             if guest_session_id is None:
                 raise ValueError("Guest session ID is required.")
 
-            session_key = f"guest:{guest_session_id}"
+            session_key = f"guest:{guest_session_id}:{conversation_id}"
             customer_context = None
         else:
             raise ValueError("Customer identity and token must be provided together.")
@@ -169,6 +172,7 @@ async def chat(
             request.customer_id,
             request.customer_token,
             request.customer_name,
+            request.conversation_id,
             request.guest_session_id,
         )
         pending_count = len(session.manager.pending_actions)
@@ -204,6 +208,7 @@ async def action(
             request.customer_id,
             request.customer_token,
             None,
+            request.conversation_id,
         )
 
         if request.command == "confirm":

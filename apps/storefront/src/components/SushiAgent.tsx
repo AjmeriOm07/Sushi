@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/contexts/AuthContext";
@@ -60,6 +60,11 @@ function SushiAgentContent({
   const [sending, setSending] = useState(false);
   const [actionId, setActionId] = useState<string | null>(null);
   const [nextMessageId, setNextMessageId] = useState(1);
+  const [conversationId, setConversationId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setConversationId(crypto.randomUUID());
+  }, []);
 
   const loginHref = buildAccountLoginHref(basePath, pathname);
 
@@ -79,13 +84,13 @@ function SushiAgentContent({
     event.preventDefault();
 
     const message = input.trim();
-    if (!message || sending) return;
+    if (!message || sending || !conversationId) return;
 
     appendMessage("user", message);
     setInput("");
     setSending(true);
 
-    const result = await sendSushiMessage(message);
+    const result = await sendSushiMessage(message, conversationId);
 
     if (result.success) {
       appendMessage("assistant", result.message);
@@ -101,9 +106,15 @@ function SushiAgentContent({
     pendingAction: SushiPendingAction,
     command: "confirm" | "cancel",
   ) => {
+    if (!conversationId) return;
+
     setActionId(pendingAction.action_id);
 
-    const result = await handleSushiAction(pendingAction.action_id, command);
+    const result = await handleSushiAction(
+      pendingAction.action_id,
+      command,
+      conversationId,
+    );
 
     if (result.success) {
       appendMessage("assistant", result.message);
@@ -247,12 +258,12 @@ function SushiAgentContent({
                 onChange={(event) => setInput(event.target.value)}
                 placeholder={t("placeholder")}
                 aria-label={t("placeholder")}
-                disabled={sending}
+                disabled={sending || !conversationId}
               />
               <Button
                 type="submit"
                 size="icon"
-                disabled={!input.trim() || sending}
+                disabled={!input.trim() || sending || !conversationId}
                 aria-label={t("send")}
               >
                 {sending ? (

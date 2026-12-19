@@ -114,7 +114,21 @@ class GroqClientUsageTests(unittest.TestCase):
                 message=SimpleNamespace(content="", tool_calls=[]),
             )],
         )
-        create = Mock(side_effect=[text_response, tool_response])
+        required_tool_response = SimpleNamespace(
+            usage=SimpleNamespace(
+                prompt_tokens=10,
+                completion_tokens=5,
+                total_tokens=15,
+            ),
+            choices=[SimpleNamespace(
+                message=SimpleNamespace(content="", tool_calls=[]),
+            )],
+        )
+        create = Mock(side_effect=[
+            text_response,
+            tool_response,
+            required_tool_response,
+        ])
         client.client = SimpleNamespace(
             chat=SimpleNamespace(
                 completions=SimpleNamespace(create=create),
@@ -129,13 +143,22 @@ class GroqClientUsageTests(unittest.TestCase):
             [{"role": "user", "content": "Find a product"}],
             [],
         )
+        client.generate_with_tools(
+            [{"role": "user", "content": "Remove a wishlist item"}],
+            [{"type": "function", "function": {"name": "remove_wishlist_item"}}],
+            tool_choice="required",
+        )
 
         self.assertEqual(
             [
                 call.kwargs["max_completion_tokens"]
                 for call in create.call_args_list
             ],
-            [256, 192],
+            [256, 192, 192],
+        )
+        self.assertEqual(
+            [call.kwargs["tool_choice"] for call in create.call_args_list[1:]],
+            ["auto", "required"],
         )
 
     def test_rolling_usage_is_shared_across_llm_clients(self):

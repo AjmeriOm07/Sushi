@@ -67,7 +67,7 @@ class FakeLLM:
         ]
         self.messages = []
 
-    def generate_with_tools(self, messages, tools):
+    def generate_with_tools(self, messages, tools, tool_choice="auto"):
         self.messages.append(messages)
         return self.responses.pop(0)
 

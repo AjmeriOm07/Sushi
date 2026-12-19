@@ -78,12 +78,20 @@ class TrackedLLM:
 
         return response
 
-    def generate_with_tools(self, messages, tools):
-        response = self.circuit_breaker.call(
-            self.llm.generate_with_tools,
-            messages,
-            tools,
-        )
+    def generate_with_tools(self, messages, tools, tool_choice=None):
+        if tool_choice is None:
+            response = self.circuit_breaker.call(
+                self.llm.generate_with_tools,
+                messages,
+                tools,
+            )
+        else:
+            response = self.circuit_breaker.call(
+                self.llm.generate_with_tools,
+                messages,
+                tools,
+                tool_choice=tool_choice,
+            )
 
         usage.update_usage(
             self.usage_tracker,
@@ -169,11 +177,15 @@ class ConversationManager:
         messages = list(context)
         loop_guard = ToolCallLoopGuard()
 
-        for _ in range(loop_guard.max_rounds):
+        for round_index in range(loop_guard.max_rounds):
 
+            tool_choice = None
+            if tool_names == {"remove_wishlist_item"}:
+                tool_choice = "required" if round_index == 0 else "none"
             response = self.tracked_llm.generate_with_tools(
                 messages,
-                tools
+                tools,
+                tool_choice=tool_choice,
             )
 
             tool_calls = response.tool_calls
@@ -590,15 +602,11 @@ class ConversationManager:
     def _select_mcp_tool_names(user_message, classification, recent_context):
         """Return a narrow tool set, or None when intent is uncertain."""
 
-        if not isinstance(classification, dict):
-            return None
-
-        category = classification.get("category")
-        if category not in {
-            "customer_information",
-            "action_request",
-        }:
-            return None
+        category = (
+            classification.get("category")
+            if isinstance(classification, dict)
+            else None
+        )
 
         context_text = " ".join(
             message.get("content", "")
@@ -607,6 +615,30 @@ class ConversationManager:
         )
         text = f"{context_text} {user_message}".casefold()
 
+        has_wishlist = "wishlist" in text or "wish list" in text
+        has_removal = any(term in text for term in ("remove", "delete"))
+        user_text = user_message.casefold()
+        removal_was_negated = re.search(
+            r"\b(?:don't|do not|never|not)\b[^.!?]*\b(?:remove|delete)\b",
+            user_text,
+        )
+
+        if has_wishlist and has_removal and removal_was_negated:
+            return set()
+
+        if has_wishlist and has_removal and not removal_was_negated:
+            if category in {"customer_information", "action_request"}:
+                return {"remove_wishlist_item"}
+
+            if (
+                category in {None, "uncertain"}
+                and any(term in user_text for term in ("remove", "delete"))
+            ):
+                return {"remove_wishlist_item"}
+
+        if category not in {"customer_information", "action_request"}:
+            return None
+
         if "wishlist" in text or "wish list" in text:
             tools = {"list_wishlists", "get_wishlist"}
             if any(
@@ -614,9 +646,7 @@ class ConversationManager:
                 for term in ("create", "new", "make", "start")
             ):
                 tools.add("create_wishlist")
-            if any(term in text for term in ("remove", "delete")):
-                tools.add("remove_wishlist_item")
-            elif any(term in text for term in ("add", "save")):
+            if any(term in text for term in ("add", "save")):
                 tools.add("add_wishlist_item")
                 tools.update({"list_products", "get_product"})
             return tools

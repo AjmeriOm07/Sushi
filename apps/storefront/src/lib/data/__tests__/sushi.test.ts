@@ -62,7 +62,10 @@ describe("Sushi customer authentication context", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    const result = await sendSushiMessage("Show my wishlist");
+    const result = await sendSushiMessage(
+      "Show my wishlist",
+      "conversation-123",
+    );
 
     expect(result).toEqual({
       success: true,
@@ -75,6 +78,7 @@ describe("Sushi customer authentication context", () => {
       {
         customer_id: "cust_123",
         customer_token: "refreshed-token",
+        conversation_id: "conversation-123",
       },
     );
   });
@@ -97,7 +101,10 @@ describe("Sushi customer authentication context", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    const result = await sendSushiMessage("Tell me about this product");
+    const result = await sendSushiMessage(
+      "Tell me about this product",
+      "conversation-123",
+    );
 
     expect(result).toEqual({
       success: true,
@@ -108,6 +115,7 @@ describe("Sushi customer authentication context", () => {
       {
         guest_session_id: expect.stringMatching(/^[0-9a-f-]{36}$/i),
         message: "Tell me about this product",
+        conversation_id: "conversation-123",
       },
     );
     expect(
@@ -122,12 +130,52 @@ describe("Sushi customer authentication context", () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
 
-    const result = await handleSushiAction("action-id", "confirm");
+    const result = await handleSushiAction(
+      "action-id",
+      "confirm",
+      "conversation-123",
+    );
 
     expect(result).toEqual({
       success: false,
       error: "authentication_required",
     });
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("uses the current conversation ID when executing a customer action", async () => {
+    mockGetCustomer.mockResolvedValue({
+      id: "cust_123",
+      full_name: "Test Customer",
+    });
+    mockGetAccessToken.mockResolvedValue("customer-token");
+
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ message: "Wishlist updated." }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await handleSushiAction(
+      "action-123",
+      "confirm",
+      "conversation-123",
+    );
+
+    expect(result).toEqual({
+      success: true,
+      message: "Wishlist updated.",
+    });
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body as string)).toMatchObject(
+      {
+        customer_id: "cust_123",
+        customer_token: "customer-token",
+        conversation_id: "conversation-123",
+        action_id: "action-123",
+        command: "confirm",
+      },
+    );
   });
 });

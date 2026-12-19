@@ -357,7 +357,8 @@ class LLMClient:
         self,
         messages: list[dict],
         tools: list[dict],
-        max_tokens: int = 192
+        max_tokens: int = 192,
+        tool_choice: str = "auto",
     ):
         """Generate a response with optional tool calls."""
 
@@ -373,7 +374,7 @@ class LLMClient:
                 model=self.model,
                 messages=messages,
                 tools=tools,
-                tool_choice="auto",
+                tool_choice=tool_choice,
                 temperature=0.5,
                 max_completion_tokens=max_tokens
             )

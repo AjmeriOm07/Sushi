@@ -92,7 +92,7 @@ class AdversarialLLM:
         self.messages = []
         self.tools = []
 
-    def generate_with_tools(self, messages, tools):
+    def generate_with_tools(self, messages, tools, tool_choice="auto"):
         self.messages.append(messages)
         self.tools.append(tools)
         return self.responses.pop(0)

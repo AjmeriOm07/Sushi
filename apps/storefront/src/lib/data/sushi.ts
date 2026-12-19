@@ -112,10 +112,14 @@ async function getSushiChatContext(): Promise<SushiChatContext> {
   };
 }
 
-export async function sendSushiMessage(message: string) {
+export async function sendSushiMessage(
+  message: string,
+  conversationId: string,
+) {
   const context = await getSushiChatContext();
   const result = await callSushiAgent("chat", {
     ...context,
+    conversation_id: conversationId,
     message,
   });
 
@@ -137,6 +141,7 @@ export async function sendSushiMessage(message: string) {
 export async function handleSushiAction(
   actionId: string,
   command: "confirm" | "cancel",
+  conversationId: string,
 ) {
   const context = await getAuthenticatedCustomerContext();
   if (!context) {
@@ -148,6 +153,7 @@ export async function handleSushiAction(
 
   const result = await callSushiAgent("action", {
     ...context,
+    conversation_id: conversationId,
     action_id: actionId,
     command,
   });
