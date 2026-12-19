@@ -64,7 +64,7 @@ gem 'bootsnap', require: false
 gem 'cloudflare-rails'
 gem 'image_processing'
 gem 'lograge'
-gem 'pg', '~> 1.1'
+gem 'pg', '~> 1.7'
 gem 'puma', '>= 5.0'
 gem 'sentry-rails'
 gem 'sentry-ruby'
