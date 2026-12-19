@@ -1,0 +1,11 @@
+groq
+tiktoken
+python-dotenv
+jupyter
+ipykernel
+requests
+mcp[cli]
+fastapi
+uvicorn
+fastembed
+qdrant-client

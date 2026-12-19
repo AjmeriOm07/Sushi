@@ -1,0 +1,14 @@
+# Build context for server/Dockerfile (repo root): keep it to sources.
+**/node_modules
+**/.git
+.spree
+# Keep local environment files and secrets out of all Docker build contexts.
+.env*
+**/.env*
+apps/storefront
+apps/dashboard/dist
+apps/dashboard/.tanstack
+server/log
+server/tmp
+server/storage
+server/.env*

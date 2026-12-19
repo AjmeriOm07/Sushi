@@ -1,0 +1,317 @@
+{
+  "skills": {
+    "spree-api-v3": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "084704dbb94660a797b08c0480ed48922ff4dc8eebd8275007c44203124483c9",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-api-v3/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-auth-permissions": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "830c8d4c553516f84a3b5d2eebe19774c92f350550e2075cc0f321312b0b7af8",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-auth-permissions/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-b2b": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "377ba07098b91d287b04e1c4d29f9f5eecb83adaac9adb6f8beb45ed01fe70a8",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-b2b/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-catalog": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "198049c6b1d95616f354ad9bf62f075a6fddfc9cf4c561939103dd158e359b6b",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-catalog/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-checkout": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "e64ddcb008432f03765511a3971da451cb60d2b4de4264617e94eeaf2efcdc14",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-checkout/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-cli": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "35875099ea36cfdcd60748035e299be9313f6006f155ae66540df25989033814",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-cli/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-customization": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "730ed1513057ffcd709c7a2197b3dd0266ee55a6284ae6133b18cea74afeedaf",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-customization/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-dashboard": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "27b223cdd8d3fb45257d6735520b2e550aa9368f0a7a77e02e389de244986f10",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-dashboard/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-dashboard-plugins": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "dfae0c4644a106a482462e27378a3ee538eeff91a24680ea9badab43c93e6a1c",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-dashboard-plugins/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-data-model": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "8ec5ca4501da88fb24b2c3982b7e339563095b3e4d772bb84fabd3be2fd432b4",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-data-model/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-decorators": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "8383a1382011fb542b8abeb6591ca23f3f8847d09b9ad82c93f81f091bb3c714",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-decorators/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-dependencies": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "29caa6c547dd31796bf884543e78212d74b79cfdd73d1fbf38e17ebf9e04560b",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-dependencies/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-deployment": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "209523f2697e912ea60a66b9cc8056bf0405d5a28422dd2bee32d3e46538f4fc",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-deployment/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-events-webhooks": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "a8d98e158fc906275b7c3559d186238f6113095c0e41a6d13ced759bedf774aa",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-events-webhooks/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-extensions": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "c14d6c3f412a7e77428317872a0fb4c116b8e2719fa04ca6baa4b33a84d7776c",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-extensions/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-fulfillment": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "ef6099a96c0bf59d69ab4b821c78b7baf5e830ebd7e0a2fba96c29e202395f95",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-fulfillment/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-i18n": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "5e704b261f40d7c22f91495a7430f2219aa64eeba75c4b69e23ef016e937e481",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-i18n/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-inventory": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "73245025802a44a8b51c5b0dc37b8b7b44424676cd43f930991f4b6a7f238900",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-inventory/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-marketplace": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "291cc857eb4f1c4913f0e62ed468c3a7eae303fc44bbab8dd766f0c1cda2e0dd",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-marketplace/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-mcp": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "4271c6b8fda507b2660e95bf823feaac479a2d20ba4396414f54fbc381f71d5c",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-mcp/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-multi-tenant": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "6d345a4886919a0a9b5949bf5a7b7e6ca47e89258ca9b659694ccb6f63ff38a7",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-multi-tenant/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-order-totals": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "c7babbc6073792d712a83817723883eaba277063baca6fa27bbe56f1ca1a9d62",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-order-totals/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-payments": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "94d4a75d89da1a817b8b35f2cc60d198ecbc0b3a174a237345a4f26de5139c9b",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-payments/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-performance": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "fdef30adbbe21efd05a2394547703f1e891fea58c4f169c6324e099d470a9f92",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-performance/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-pricing": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "b932223c9ce4514d43913ed8424fa2544ea8ca6a01859eda684672c33c9c38ff",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-pricing/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-project": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "58456c6f17e218878145a004b0f4fff05387199a3a82c2a4f87c0d0dc4ef1ada",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-project/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-promotions": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "6b78607f20f1c8973f30572aabb8923ff125b2eeac88640ebec7a1115eb5e8dd",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-promotions/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-providers": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "9cf598f09f874cbd0ae86f9d2ed57ee21327323b1404d7bad37009a275b26dec",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-providers/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-reporting": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "5e36c8bbdfcfc2f70c7d72795c8938a451ae4565a1d9924a33870f3b8f55380e",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-reporting/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-resource": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "9e6942fad760fab35210d26bcbed5c192c9f062349b406333aba0e6c8b21043d",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-resource/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-returns": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "23ff076b8f7f2c25004d0bedeb437aaed13528cebd49dbf209bb557182731876",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-returns/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-security": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "589add1626db68099d57b06ef336155e2d0561c0d0a095e3f1117b2a0987b7ec",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-security/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-storefront": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "95569422f6c55ee97bd11d2b181cfe4ce7e99a129d79cbd9795793eef2836ab5",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-storefront/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-taxes": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "86cf84c558ad033d6052258ca7753d7c167f53e783347eeb65718dfb73174d2b",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-taxes/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-testing": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "41e0b68df4c5cc969aaed9dcca0041e7e0806f799dcbf48f700fb3b30525d887",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-testing/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-typescript-sdk": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "4cdedc1d6b18887c865f9f5599fd12683e9ab99d6a9e22a534d7c165ee79298a",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-typescript-sdk/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-upgrade": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "0206114f508c498d4e98dc0e594f091da0d82193a564f1aed84ca6215496dc5c",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-upgrade/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-upgrade-5-to-6": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "0ba338780e3ef45086d34215eacb156e2d3657d98f7bd02869d761467d1e704c",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-upgrade-5-to-6/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    },
+    "spree-workflows": {
+      "commit": "bef2050909100e416f7091b8a356d88a68356af4",
+      "computedHash": "edd8a7d865656f71013548e40660102d250cb799f5639ce6381c1cb38027db41",
+      "ref": "v6.0.7",
+      "skillPath": "skills/spree-workflows/SKILL.md",
+      "source": "spree/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
